@@ -43,7 +43,9 @@ function handleKeyDown(event: KeyboardEvent) {
     return
   }
 
-  const isSwitchKey = event.ctrlKey && event.key === 'Tab'
+  const isSwitchKey =
+    (event.ctrlKey && event.key === 'Tab') ||
+    (event.altKey && (event.key === '`' || event.code === 'Backquote'))
   if (!isSwitchKey) {
     return
   }
@@ -67,7 +69,7 @@ function handleKeyDown(event: KeyboardEvent) {
 }
 
 function handleKeyUp(event: KeyboardEvent) {
-  if (event.key === 'Control' && switcherVisible.value) {
+  if ((event.key === 'Control' || event.key === 'Alt') && switcherVisible.value) {
     selectWindow(switcherIndex.value)
   }
 }

@@ -3,6 +3,7 @@ import { desktopApps } from '@/apps/registry'
 import type { DesktopAppConfig, DesktopWindowState } from '@/types/desktop'
 
 const windowCloseAnimationMs = 180
+const maxWindowsPerApp = 8
 
 function getTopVisibleWindow(windows: DesktopWindowState[]) {
   return [...windows]
@@ -21,6 +22,16 @@ export const useDesktopStore = defineStore('desktop', {
     dockApps: (state) => Object.values(state.apps).filter((app) => !app.hide),
   },
   actions: {
+    canOpenWindow(appId: string) {
+      return this.windows.filter((window) => window.appId === appId && !window.isClosing).length < maxWindowsPerApp
+    },
+    closeAppWindows(appId: string) {
+      this.windows
+        .filter((window) => window.appId === appId)
+        .forEach((window) => {
+          this.closeWindow(window.id)
+        })
+    },
     closeWindow(id: string) {
       const targetWindow = this.windows.find((window) => window.id === id)
       if (!targetWindow || targetWindow.isClosing) {
@@ -72,6 +83,11 @@ export const useDesktopStore = defineStore('desktop', {
     openWindow(appId: string, props?: Record<string, unknown>) {
       const app = this.apps[appId]
       if (!app) {
+        return
+      }
+
+      if (!this.canOpenWindow(appId)) {
+        window.alert(`最多只能打开 ${maxWindowsPerApp} 个同类窗口。`)
         return
       }
 
