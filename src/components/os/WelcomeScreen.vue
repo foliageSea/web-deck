@@ -36,11 +36,6 @@ function enterDesktop() {
         <NButton attr-type="submit" type="primary" size="large" block>进入桌面</NButton>
       </NForm>
 
-      <div class="mt-[20px] grid grid-cols-3 gap-[10px] text-center text-[12px] opacity-78">
-        <div class="rounded-[14px] bg-[rgba(255,255,255,0.08)] p-[10px]">多窗口</div>
-        <div class="rounded-[14px] bg-[rgba(255,255,255,0.08)] p-[10px]">Dock</div>
-        <div class="rounded-[14px] bg-[rgba(255,255,255,0.08)] p-[10px]">主题</div>
-      </div>
     </section>
   </main>
 </template>
