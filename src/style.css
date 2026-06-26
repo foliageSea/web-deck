@@ -1,0 +1,55 @@
+:root {
+  --app-primary-color: #0891b2;
+  --app-primary-rgb: 8, 145, 178;
+  --app-primary-border: rgba(8, 145, 178, 0.55);
+  --app-primary-soft: rgba(8, 145, 178, 0.16);
+  --app-primary-soft-strong: rgba(8, 145, 178, 0.24);
+  color: #e2e8f0;
+  background: #020617;
+  font-family: Inter, 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme='light'] {
+  color: #0f172a;
+  background: #e2e8f0;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color: #e2e8f0;
+  background: #020617;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100vh;
+  margin: 0;
+  user-select: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.22s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
